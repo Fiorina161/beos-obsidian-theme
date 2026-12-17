@@ -1,0 +1,550 @@
+/*
+ * BeOS: a theme inspired by BeOS R5.
+ * Yellow title tabs, a blue desktop, gray beveled panels, white documents.
+ */
+
+/* ---------- Palette: R5 ---------- */
+
+.theme-light {
+  --be-desktop: #336698;
+  --be-panel: #d8d8d8;
+  --be-panel-light: #ebebeb;
+  --be-panel-dark: #c4c4c4;
+  --be-document: #ffffff;
+  --be-shine: #ffffff;
+  --be-shade: #989898;
+  --be-edge: #606060;
+
+  --be-tab: #ffcb00;
+  --be-tab-shine: #ffee66;
+  --be-tab-shade: #b89000;
+  --be-tab-text: #000000;
+
+  --be-ink: #101010;
+  --be-ink-muted: #444444;
+  --be-ink-faint: #767676;
+  --be-link: #0000b8;
+  --be-mark: #0000d0;
+  --be-select: #b4c8e4;
+  --be-row-active: #a8a8a8;
+  --be-stripe: #f2f2f2;
+
+  --accent-h: 215;
+  --accent-s: 62%;
+  --accent-l: 40%;
+
+  --color-red-rgb: 190, 30, 30;
+  --color-orange-rgb: 176, 88, 0;
+  --color-yellow-rgb: 143, 112, 0;
+  --color-green-rgb: 22, 122, 52;
+  --color-cyan-rgb: 0, 112, 128;
+  --color-blue-rgb: 51, 102, 152;
+  --color-purple-rgb: 110, 64, 160;
+  --color-pink-rgb: 176, 48, 112;
+}
+
+/* ---------- Palette: night (not in the original OS) ---------- */
+
+.theme-dark {
+  --be-desktop: #1b344d;
+  --be-panel: #3a3a3a;
+  --be-panel-light: #474747;
+  --be-panel-dark: #2e2e2e;
+  --be-document: #1e1e1e;
+  --be-shine: #5c5c5c;
+  --be-shade: #1c1c1c;
+  --be-edge: #101010;
+
+  --be-tab: #d9ad00;
+  --be-tab-shine: #f2d24a;
+  --be-tab-shade: #7d6300;
+  --be-tab-text: #000000;
+
+  --be-ink: #e4e4e4;
+  --be-ink-muted: #bcbcbc;
+  --be-ink-faint: #8c8c8c;
+  --be-link: #8fb8ff;
+  --be-mark: #8fb8ff;
+  --be-select: #3d5578;
+  --be-row-active: #626262;
+  --be-stripe: #262626;
+
+  --accent-h: 215;
+  --accent-s: 75%;
+  --accent-l: 70%;
+
+  --color-red-rgb: 244, 128, 118;
+  --color-orange-rgb: 236, 162, 88;
+  --color-yellow-rgb: 232, 200, 80;
+  --color-green-rgb: 120, 200, 130;
+  --color-cyan-rgb: 100, 196, 208;
+  --color-blue-rgb: 132, 178, 224;
+  --color-purple-rgb: 186, 154, 228;
+  --color-pink-rgb: 232, 140, 188;
+}
+
+/* ---------- Mapping onto Obsidian variables ---------- */
+
+body {
+  --font-interface-theme: "Swis721 BT", "Swiss 721", "Helvetica Neue", Arimo, Helvetica, Arial, sans-serif;
+  --font-text-theme: "Swis721 BT", "Swiss 721", "Helvetica Neue", Arimo, Helvetica, Arial, sans-serif;
+  --font-monospace-theme: "Courier 10 Pitch", "Courier Prime", "Courier New", monospace;
+
+  --radius-s: 0px;
+  --radius-m: 1px;
+  --radius-l: 2px;
+  --radius-xl: 2px;
+  --button-radius: 3px;
+  --input-radius: 0px;
+  --checkbox-radius: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+  --tab-curve: 0px;
+  --tab-outline-width: 0px;
+}
+
+.theme-light,
+.theme-dark {
+  /* Raised and sunken bevels, used everywhere */
+  --be-raised: inset 1px 1px 0 var(--be-shine), inset -1px -1px 0 var(--be-shade);
+  --be-sunken: inset 1px 1px 0 var(--be-shade), inset -1px -1px 0 var(--be-shine);
+  --be-tab-bevel: inset 1px 1px 0 var(--be-tab-shine), inset -1px 0 0 var(--be-tab-shade);
+  --be-button-face: linear-gradient(to bottom, var(--be-panel-light), var(--be-panel));
+  --be-tab-face: linear-gradient(to bottom, var(--be-tab-shine), var(--be-tab) 35%);
+
+  --color-base-00: var(--be-document);
+  --color-base-05: var(--be-document);
+  --color-base-10: var(--be-stripe);
+  --color-base-20: var(--be-panel);
+  --color-base-25: var(--be-panel);
+  --color-base-30: var(--be-panel-dark);
+  --color-base-35: var(--be-shade);
+  --color-base-40: var(--be-shade);
+  --color-base-50: var(--be-ink-faint);
+  --color-base-60: var(--be-ink-muted);
+  --color-base-70: var(--be-ink-muted);
+  --color-base-100: var(--be-ink);
+
+  --color-red: rgb(var(--color-red-rgb));
+  --color-orange: rgb(var(--color-orange-rgb));
+  --color-yellow: rgb(var(--color-yellow-rgb));
+  --color-green: rgb(var(--color-green-rgb));
+  --color-cyan: rgb(var(--color-cyan-rgb));
+  --color-blue: rgb(var(--color-blue-rgb));
+  --color-purple: rgb(var(--color-purple-rgb));
+  --color-pink: rgb(var(--color-pink-rgb));
+
+  --background-primary: var(--be-document);
+  --background-primary-alt: var(--be-stripe);
+  --background-secondary: var(--be-panel);
+  --background-secondary-alt: var(--be-panel-dark);
+  --background-modifier-border: var(--be-shade);
+  --background-modifier-border-hover: var(--be-edge);
+  --background-modifier-border-focus: var(--be-mark);
+
+  --text-normal: var(--be-ink);
+  --text-muted: var(--be-ink-muted);
+  --text-faint: var(--be-ink-faint);
+  --text-selection: var(--be-select);
+  --text-highlight-bg: rgba(255, 203, 0, 0.4);
+  --link-color: var(--be-link);
+  --link-color-hover: var(--be-mark);
+  --link-external-color: var(--be-link);
+  --link-external-color-hover: var(--be-mark);
+
+  --titlebar-background: var(--be-desktop);
+  --titlebar-background-focused: var(--be-desktop);
+  --tab-container-background: var(--be-desktop);
+  --sidebar-tab-container-background: var(--be-desktop);
+  --ribbon-background: var(--be-panel);
+  --divider-color: var(--be-edge);
+  --divider-width: 1px;
+  --status-bar-background: var(--be-panel);
+  --status-bar-border-color: var(--be-edge);
+  --status-bar-radius: 0;
+  --scrollbar-bg: var(--be-panel-dark);
+
+  --nav-item-background-hover: var(--be-panel-light);
+  --nav-item-background-active: var(--be-row-active);
+  --nav-item-background-selected: var(--be-row-active);
+  --nav-item-color-active: var(--be-ink);
+
+  --hr-color: var(--be-shade);
+  --blockquote-border-color: var(--be-shade);
+  --code-background: var(--be-stripe);
+  --checkbox-border-color: var(--be-edge);
+
+  --table-border-width: 1px;
+  --table-border-color: var(--be-shade);
+  --table-header-background: var(--be-panel);
+  --table-header-background-hover: var(--be-panel);
+  --table-header-border-color: var(--be-shade);
+  --table-row-alt-background: var(--be-stripe);
+}
+
+/* ---------- Title tabs ---------- */
+
+body:not(.is-mobile) .workspace-tab-header-container {
+  border-bottom: 0;
+}
+
+body:not(.is-mobile) .workspace-tab-header-container-inner {
+  align-items: flex-end;
+  padding-top: 0;
+  margin-bottom: 0;
+}
+
+/* Tabs are only as wide as their titles, the BeOS signature */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 320px;
+  /* size to the title; Obsidian otherwise ignores the contents */
+  container-type: normal;
+}
+
+body:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header {
+  height: calc(var(--header-height) - 9px);
+  margin-right: 2px;
+  padding: 0;
+  background: var(--be-button-face);
+  box-shadow: var(--be-raised), 0 0 0 1px var(--be-edge);
+}
+
+body:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header::before,
+body:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header::after {
+  display: none;
+}
+
+body:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header.is-active {
+  height: calc(var(--header-height) - 6px);
+  background: var(--be-tab-face);
+  box-shadow: var(--be-tab-bevel), 0 0 0 1px var(--be-edge);
+}
+
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
+  gap: 8px;
+  padding: 0 10px;
+  background: transparent;
+  border: 0;
+}
+
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-title {
+  color: var(--be-ink);
+  font-weight: 700;
+}
+
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--be-tab-text);
+}
+
+body:not(.is-mobile) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner::after {
+  opacity: 0;
+}
+
+/* Close box sits on the left, as a small bevelled square */
+body:not(.is-mobile) .mod-root .workspace-tab-header-inner-close-button {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background: linear-gradient(135deg, var(--be-tab-shine), var(--be-tab));
+  box-shadow: 0 0 0 1px var(--be-tab-shade), inset 1px 1px 0 var(--be-shine);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-inner-close-button svg {
+  width: 11px;
+  height: 11px;
+  color: var(--be-tab-text);
+  opacity: 0;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header:hover .workspace-tab-header-inner-close-button svg {
+  opacity: 1;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-inner-close-button:active {
+  box-shadow: 0 0 0 1px var(--be-tab-shade), inset 1px 1px 2px var(--be-tab-shade);
+}
+
+/* Buttons that sit on the blue desktop */
+body:not(.is-mobile) .workspace-tab-header-new-tab,
+body:not(.is-mobile) .workspace-tab-header-tab-list,
+body:not(.is-mobile) .workspace-tab-header-container > .sidebar-toggle-button {
+  --icon-color: #ffffff;
+  --icon-color-hover: #ffee66;
+  --icon-opacity: 1;
+}
+
+/* A gray window frame under the tabs */
+body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+  border-top: 4px solid var(--be-panel);
+  box-shadow: inset 0 1px 0 var(--be-shade);
+}
+
+/* ---------- Title bar of each pane, like a menu bar ---------- */
+
+body:not(.is-mobile) .view-header {
+  background: var(--be-panel);
+  box-shadow: var(--be-raised);
+}
+
+body .workspace .view-header .view-header-title-container,
+body .workspace .view-header .view-header-title,
+body .workspace .view-header .view-header-breadcrumb {
+  color: var(--be-ink);
+}
+
+.view-header-title-container:not(.mod-at-end)::after {
+  display: none;
+}
+
+/* ---------- Deskbar-style ribbon and status bar ---------- */
+
+body:not(.is-mobile) .workspace-ribbon {
+  box-shadow: var(--be-raised);
+}
+
+body:not(.is-mobile) .workspace-ribbon.mod-left::before {
+  background: var(--be-desktop);
+  border-bottom: 0;
+}
+
+body:not(.is-mobile) .side-dock-ribbon-action {
+  background: var(--be-button-face);
+  box-shadow: var(--be-raised), 0 0 0 1px var(--be-shade);
+}
+
+body:not(.is-mobile) .side-dock-ribbon-action:active {
+  box-shadow: var(--be-sunken), 0 0 0 1px var(--be-shade);
+}
+
+.status-bar {
+  box-shadow: var(--be-raised), 0 0 0 1px var(--be-edge);
+}
+
+/* ---------- Sidebars as Tracker windows ---------- */
+
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content[data-type="file-explorer"] .nav-files-container,
+body:not(.is-mobile) .mod-sidedock .workspace-leaf-content[data-type="search"] .search-result-container {
+  background: var(--be-document);
+  margin: 0 4px 4px;
+  box-shadow: var(--be-sunken), 0 0 0 1px var(--be-shade);
+}
+
+.nav-folder-title-content::before,
+.nav-file-title[data-path$=".md"] .nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.4em;
+  vertical-align: -0.2em;
+  background: center / contain no-repeat;
+}
+
+/* Folder and page icons drawn for this theme */
+.nav-folder-title-content::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 4h5l2 2h7v8H1z' fill='%236f9fd0' stroke='%23203c58'/%3E%3Cpath d='M1.5 7.5h13' stroke='%23b8d4f0'/%3E%3C/svg%3E");
+}
+
+.nav-file-title[data-path$=".md"] .nav-file-title-content::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1.5h7l3 3v10H3z' fill='%23fff' stroke='%23404040'/%3E%3Cpath d='M10 1.5v3h3' fill='%23ffcb00' stroke='%23404040'/%3E%3Cpath d='M5 7.5h6M5 9.5h6M5 11.5h4' stroke='%23808080'/%3E%3C/svg%3E");
+}
+
+/* ---------- Controls ---------- */
+
+body button:not(.clickable-icon),
+body .dropdown {
+  background-color: var(--be-panel);
+  box-shadow: var(--be-raised), 0 0 0 1px var(--be-edge);
+  color: var(--be-ink);
+}
+
+body button:not(.clickable-icon):active {
+  box-shadow: var(--be-sunken), 0 0 0 1px var(--be-edge);
+}
+
+body button.mod-cta {
+  box-shadow: var(--be-raised), 0 0 0 1px var(--be-edge), 0 0 0 3px var(--be-shade);
+  font-weight: 700;
+}
+
+body button.mod-warning,
+body button.mod-destructive {
+  color: var(--color-red);
+}
+
+body input[type="text"],
+body input[type="search"],
+body input[type="number"],
+body input[type="password"],
+body input[type="email"],
+body textarea {
+  background: var(--be-document);
+  border: 1px solid var(--be-shade);
+  box-shadow: inset 1px 1px 0 var(--be-panel-dark);
+}
+
+/* Square check boxes with a blue X */
+body input[type="checkbox"] {
+  background-color: var(--be-document);
+  border: 1px solid var(--be-edge);
+  box-shadow: inset 1px 1px 0 var(--be-shade);
+}
+
+body input[type="checkbox"]:checked {
+  background-color: var(--be-document);
+  border-color: var(--be-edge);
+  background-image: linear-gradient(45deg, transparent 42%, var(--be-mark) 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, var(--be-mark) 42% 58%, transparent 58%);
+}
+
+body input[type="checkbox"]:checked::after {
+  display: none;
+}
+
+/* ---------- Windows: dialogs, menus, callouts ---------- */
+
+.modal,
+.prompt,
+.menu {
+  border: 1px solid var(--be-edge);
+  background-color: var(--be-panel);
+  box-shadow: var(--be-raised), 3px 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+body:not(.is-mobile) .modal,
+body:not(.is-mobile) .prompt {
+  border-top: 6px solid var(--be-tab);
+}
+
+.suggestion-container {
+  border: 1px solid var(--be-edge);
+}
+
+.menu-item.selected:not(.is-disabled),
+.suggestion-item.is-selected {
+  background-color: var(--be-row-active);
+  color: var(--be-ink);
+}
+
+/* Each callout is a small window with its own yellow tab */
+.callout {
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  mix-blend-mode: normal;
+}
+
+.callout > .callout-title {
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  padding: 4px 16px 4px 10px;
+  color: var(--be-tab-text);
+  background: var(--be-tab-face);
+  box-shadow: var(--be-tab-bevel), 0 0 0 1px var(--be-edge);
+}
+
+.callout > .callout-title .callout-icon,
+.callout > .callout-title .callout-fold {
+  color: var(--be-tab-text);
+}
+
+/* Warnings and errors keep their colour on the icon */
+.callout > .callout-title .callout-icon {
+  color: color-mix(in srgb, var(--callout-color) 40%, #000);
+}
+
+.callout > .callout-content {
+  position: relative;
+  margin-top: 1px;
+  padding: 4px 14px;
+  background: var(--be-document);
+  border: 4px solid var(--be-panel);
+  box-shadow: 0 0 0 1px var(--be-edge), inset 1px 1px 0 var(--be-shade);
+}
+
+/* ---------- Document ---------- */
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.cm-header-1,
+.cm-header-2,
+.inline-title {
+  font-weight: 700;
+}
+
+.markdown-rendered h2 {
+  border-bottom: 2px groove var(--be-panel);
+  padding-bottom: 2px;
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--be-shade);
+  box-shadow: var(--be-sunken);
+}
+
+.markdown-rendered hr {
+  border-top: 2px groove var(--be-panel);
+}
+
+.markdown-rendered th {
+  box-shadow: var(--be-raised);
+}
+
+/* ---------- Scroll bars (desktop) ---------- */
+
+body:not(.is-mobile) {
+  scrollbar-color: auto;
+}
+
+body:not(.is-mobile) :not(.workspace-tab-header-container-inner):not(.view-header-title)::-webkit-scrollbar {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--be-panel-dark);
+}
+
+body:not(.is-mobile) ::-webkit-scrollbar-track {
+  background: var(--be-panel-dark);
+  box-shadow: var(--be-sunken);
+}
+
+body:not(.is-mobile) ::-webkit-scrollbar-thumb {
+  min-height: 32px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--be-panel);
+  /* three grip lines */
+  background-image: linear-gradient(var(--be-shade), var(--be-shade)),
+    linear-gradient(var(--be-shade), var(--be-shade)),
+    linear-gradient(var(--be-shade), var(--be-shade));
+  background-size: 6px 1px;
+  background-position: center calc(50% - 3px), center, center calc(50% + 3px);
+  background-repeat: no-repeat;
+  box-shadow: var(--be-raised), 0 0 0 1px var(--be-edge);
+}
+
+body:not(.is-mobile) ::-webkit-scrollbar-thumb:horizontal {
+  min-width: 32px;
+  background-image: none;
+}
+
+/* The front tab stays readable when many tabs are open */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  flex-shrink: 0;
+  max-width: 260px;
+}
+
+.callout > .callout-title .callout-icon .svg-icon {
+  color: color-mix(in srgb, var(--callout-color) 40%, #000);
+}
