@@ -14,6 +14,9 @@
   --be-shine: #ffffff;
   --be-shade: #989898;
   --be-edge: #606060;
+  --be-box: #ffffff;
+  --be-box-edge: #606060;
+  --be-box-shade: #989898;
 
   --be-tab: #ffcb00;
   --be-tab-shine: #ffee66;
@@ -54,6 +57,9 @@
   --be-shine: #5c5c5c;
   --be-shade: #1c1c1c;
   --be-edge: #101010;
+  --be-box: #2c2c2c;
+  --be-box-edge: #a8a8a8;
+  --be-box-shade: #101010;
 
   --be-tab: #d9ad00;
   --be-tab-shine: #f2d24a;
@@ -172,7 +178,8 @@ body {
   --hr-color: var(--be-shade);
   --blockquote-border-color: var(--be-shade);
   --code-background: var(--be-stripe);
-  --checkbox-border-color: var(--be-edge);
+  --checkbox-border-color: var(--be-box-edge);
+  --checkbox-border-color-hover: var(--be-ink);
 
   --table-border-width: 1px;
   --table-border-color: var(--be-shade);
@@ -394,14 +401,14 @@ body textarea {
 
 /* Square check boxes with a blue X */
 body input[type="checkbox"] {
-  background-color: var(--be-document);
-  border: 1px solid var(--be-edge);
-  box-shadow: inset 1px 1px 0 var(--be-shade);
+  background-color: var(--be-box);
+  border: 1px solid var(--be-box-edge);
+  box-shadow: inset 1px 1px 0 var(--be-box-shade);
 }
 
 body input[type="checkbox"]:checked {
-  background-color: var(--be-document);
-  border-color: var(--be-edge);
+  background-color: var(--be-box);
+  border-color: var(--be-box-edge);
   background-image: linear-gradient(45deg, transparent 42%, var(--be-mark) 42% 58%, transparent 58%),
     linear-gradient(-45deg, transparent 42%, var(--be-mark) 42% 58%, transparent 58%);
 }
