@@ -1,0 +1,15 @@
+{
+  "name": "beos-theme",
+  "displayName": "BeOS",
+  "description": "Yellow title tabs, a blue desktop and gray panels, inspired by BeOS R5.",
+  "version": "0.1.1",
+  "publisher": "local",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "BeOS Light", "uiTheme": "vs", "path": "./themes/beos-light-color-theme.json" },
+      { "label": "BeOS Night", "uiTheme": "vs-dark", "path": "./themes/beos-night-color-theme.json" }
+    ]
+  }
+}
