@@ -2,7 +2,7 @@
   "name": "beos-theme",
   "displayName": "BeOS",
   "description": "Yellow title tabs, a blue desktop and gray panels, inspired by BeOS R5.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "local",
   "engines": { "vscode": "^1.90.0" },
   "categories": ["Themes"],
